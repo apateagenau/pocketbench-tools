@@ -1,4 +1,21 @@
 'use strict'
+function digits(value){
+return value.replace(/[٠-٩۰-۹०-९০-৯๐-๙௦-௯０-９]/gu,c=>{
+const point=c.codePointAt(0)
+return String(point-[0x660,0x6f0,0x966,0x9e6,0xe50,0xbe6,0xff10].find(start=>point>=start&&point<start+10))
+}).replaceAll('٫','.').replace(/[–—−]/g,'-')
+}
+function pageNumbers(input,max,limit=5000){
+const out=[]
+for(const part of digits(input).split(/[,،，]/)){
+const match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/)
+if(!match)throw Error()
+const first=Number(match[1]),last=Number(match[2]||first)
+if(first<1||last<first||last>max||last-first+out.length>=limit)throw Error()
+for(let v=first;v<=last;v++)out.push(v-1)
+}
+return out
+}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 if(i<0){
 const filter=()=>{let n=0,cat=all('nav button').indexOf($('.active'))
@@ -33,7 +50,7 @@ if(i==6)field('pages',t[44],'dir=ltr required placeholder="1-3, 5"')
 if([8,20].includes(i))add('<textarea id=txt required dir=auto aria-label="'+t[12+i]+'" placeholder="'+(i==20?'https://…':t[9]+'…')+'"></textarea>')
 if(i==16){field('a',t[48],'type=number min=0 step=0.01 required');field('b',t[49],'type=number min=1 value=2 required')}
 if(i==17){field('a',t[50],'type=date required');field('b',t[51],'type=date required')}
-add('<button>'+t[36]+'</button>')
+if(i<24)add('<button>'+t[36]+'</button>')
 const load=(src,key)=>window[key]?Promise.resolve():new Promise((yes,no)=>{let s=document.createElement('script');s.onload=yes;s.onerror=no;s.src=src;document.head.append(s)})
 let url
 function clear(){if(url)URL.revokeObjectURL(url);out.replaceChildren()}
@@ -84,22 +101,20 @@ for(let f of files){
 if(i==4){let c=await draw(f,0,0,true),jpg=await doc.embedJpg(await (await encode(c)).arrayBuffer())
 let scale=Math.min(595/c.width,842/c.height);doc.addPage([c.width*scale,c.height*scale]).drawImage(jpg,{width:c.width*scale,height:c.height*scale})}
 else{let src=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=src.getPageIndices()
-if(i==6){
-pages=[]
-for(let part of $('#pages').value.replaceAll('،',',').split(',')){
-let match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/)
-if(!match)throw Error()
-let a=+match[1],b=+(match[2]||a)
-if(!a||b<a||b>src.getPageCount()||pages.length+b-a>4999)throw Error()
-for(let k=a;k<=b;k++)pages.push(k-1)
-}}
+if(i==6)pages=pageNumbers($('#pages').value,src.getPageCount())
 for(let p of await doc.copyPages(src,pages))doc.addPage(p)
 }}
 out.textContent=t[44]+' · '+doc.getPageCount();download(new Blob([await doc.save()],{type:'application/pdf'}),'pdf')
 }else if(i==8){
 let count=(s,g)=>Array.from(new Intl.Segmenter(t[0],{granularity:g}).segment(s)).filter(x=>g!='word'||x.isWordLike).length
 out.textContent=[count(text,'word'),count(text,'grapheme'),text.split('\n').length].map((x,k)=>t[45+k]+' '+x).join(' · ')
-}else if(i==16)out.textContent=t[59]+' · '+(number('a')/number('b')).toLocaleString(t[0],{minimumFractionDigits:2,maximumFractionDigits:2})+' / 1'
+}else if(i==16){
+const cents=Math.round(number('a')*100),people=number('b')
+if(!Number.isSafeInteger(cents)||!Number.isSafeInteger(people)||people<1)throw Error()
+const part=Math.floor(cents/people),extra=cents%people
+const cash=amount=>(amount/100).toLocaleString(t[0],{minimumFractionDigits:2,maximumFractionDigits:2})
+out.textContent=t[59]+' · '+(extra?extra+' × '+cash(part+1)+' + '+(people-extra)+' × '+cash(part):cash(part)+' / 1')
+}
 else if(i==17)out.textContent=t[29]+' · '+Math.abs(number('b')-number('a'))/86400000
 else{
 await load('qr.js','qrcode')

@@ -100,9 +100,7 @@ out.textContent=c.width+' × '+c.height+' px';download(await encode(c,'png'),'pn
 }else if(i<56){
 await load('pdf.js','PDFLib')
 const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=new Set()
-for(let v of $('#pages').value.split(/[,،，]/)){
-let m=v.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);check(m)
-let l=+m[1],h=+(m[2]||l);check(l>0&&l<=h&&h<=doc.getPageCount());for(let k=l;k<=h;k++)pages.add(k-1)}
+for(const page of pageNumbers($('#pages').value,doc.getPageCount(),100000))pages.add(page)
 let dest=doc
 if(i===54){check(pages.size<doc.getPageCount());dest=await PDFLib.PDFDocument.create();for(let p of await dest.copyPages(doc,doc.getPageIndices().filter(k=>!pages.has(k))))dest.addPage(p)}
 else for(let k of pages){let p=doc.getPage(k);p.setRotation(PDFLib.degrees((p.getRotation().angle+parseInt($('#rotation').value))%360))}
@@ -111,7 +109,7 @@ out.textContent=t[44]+' · '+dest.getPageCount();download(new Blob([await dest.s
 else if(i===57){check(a!==0);result=fmt((b-a)/a*100)+'%'}
 else if(i===58)result=fmt(a*(1-b/100))
 else if(i===59){let m=((b-a)/60000+1440)%1440;result=Math.floor(m/60)+' h '+m%60+' min'}
-else if(i===60){let vals=s.trim().split(/[,،，;\s]+/).map(Number).sort((a,b)=>a-b);check(vals.length&&vals.every(Number.isFinite));let k=vals.length>>1;result=fmt(vals.reduce((a,b)=>a+b,0)/vals.length)+' · '+fmt(vals.length%2?vals[k]:(vals[k-1]+vals[k])/2)}
+else if(i===60){let vals=digits(s).trim().replace(/^[,،，;\s]+|[,،，;\s]+$/g,'').split(/[,،，;\s]+/).filter(Boolean).map(Number).sort((a,b)=>a-b);check(vals.length&&vals.every(Number.isFinite));let k=vals.length>>1;result=fmt(vals.reduce((a,b)=>a+b,0)/vals.length)+' · '+fmt(vals.length%2?vals[k]:(vals[k-1]+vals[k])/2)}
 else{check([a,b].every(Number.isSafeInteger)&&a>=0&&b>0);let x=a,y=b;while(y)[x,y]=[y,x%y];result=a/x+' : '+b/x}
 out.textContent=t[59]+' · '+result
 }catch{out.textContent=t[40]}finally{form.inert=false}

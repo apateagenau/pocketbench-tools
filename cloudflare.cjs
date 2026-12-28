@@ -7,6 +7,26 @@ const output='cloud-dist'
 fs.mkdirSync(output,{recursive:true})
 const original='https://apateagenau.github.io/pocketbench-tools/'
 const route=f=>f==='index.html'?'/':'/'+f.replace(/\.html$/,'')
+// Verification metadata only. No advertising or analytics scripts.
+const verification=require('./verification.json')
+const {googleFile}=verification
+delete verification.googleFile
+if(googleFile){
+ assert(/^google[a-f0-9]{16}\.html$/.test(googleFile))
+ fs.writeFileSync(output+'/'+googleFile,'google-site-verification: '+googleFile)
+}
+if(verification['msvalidate.01']){
+ assert(/^[0-9A-F]{32}$/.test(verification['msvalidate.01']))
+ fs.writeFileSync(output+'/BingSiteAuth.xml','<?xml version="1.0"?>\n<users>\n\t<user>'+verification['msvalidate.01']+'</user>\n</users>')
+}
+const formats={'google-site-verification':/^[a-zA-Z0-9_-]{12,128}$/,'msvalidate.01':/^[A-F0-9]{32}$/i,'google-adsense-account':/^ca-pub-[0-9]{16}$/}
+const tags=Object.entries(verification).map(([key,value])=>{
+ assert(Object.hasOwn(formats,key)&&formats[key].test(value),'Invalid public site verification metadata')
+ return '<meta name="'+key+'" content="'+value+'">'
+}).join('')
+if(verification['google-adsense-account']){
+ fs.writeFileSync(output+'/ads.txt','google.com, '+verification['google-adsense-account'].slice(3)+', DIRECT, f08c47fec0942fa0\n')
+}
 let pages=0
 for(const entry of fs.readdirSync('docs',{withFileTypes:true})){
 assert(entry.isFile())
@@ -17,6 +37,7 @@ s=s.replace(/((?:href|value)=["'])([-a-z0-9]+\.html)(?=[#'"])/g,(_,prefix,f)=>pr
 s=s.replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))
 assert(s.includes('rel=canonical href="'+root.slice(0,-1)+route(file)+'"'),file)
 assert(!s.includes(original))
+if(file==='index.html')s=s.replace('<meta charset=utf-8>','<meta charset=utf-8>'+tags)
 fs.writeFileSync(dest,s);pages++
 }else if(file==='sitemap.xml'){
 const xml=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root).replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))

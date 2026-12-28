@@ -1,0 +1,18 @@
+# PocketBench
+
+[Open PocketBench](https://apateagenau.github.io/pocketbench-tools/)
+
+Twelve free tools for everyday work. Photos, documents and text stay in your browser. No account required.
+
+- [Shrink a photo to a size limit](https://apateagenau.github.io/pocketbench-tools/compress-image.html), resize it or change its format.
+- [Combine PDFs](https://apateagenau.github.io/pocketbench-tools/merge-pdf.html), extract selected pages or turn photos into a PDF.
+- Convert Word DOCX files to image-based PDFs or extract PDF text into Word. Scans remain images.
+- Make QR codes, count words, split bills and count days.
+
+Choose a language to get started.
+
+[English](https://apateagenau.github.io/pocketbench-tools/index.html) · [简体中文](https://apateagenau.github.io/pocketbench-tools/zh-index.html) · [हिन्दी](https://apateagenau.github.io/pocketbench-tools/hi-index.html) · [Español](https://apateagenau.github.io/pocketbench-tools/es-index.html) · [العربية](https://apateagenau.github.io/pocketbench-tools/ar-index.html) · [Français](https://apateagenau.github.io/pocketbench-tools/fr-index.html) · [Português](https://apateagenau.github.io/pocketbench-tools/pt-index.html) · [বাংলা](https://apateagenau.github.io/pocketbench-tools/bn-index.html) · [Bahasa Indonesia](https://apateagenau.github.io/pocketbench-tools/id-index.html) · [اردو](https://apateagenau.github.io/pocketbench-tools/ur-index.html)
+
+## Development
+
+The site runs directly from docs. Use Node 24, npm ci and node build.cjs to regenerate the HTML. Edit the browser logic and styles in docs. After installing Chromium with npx playwright install chromium, run CI=true node test.cjs on Linux. Report problems with the tool name, language and browser. Please leave private files out of reports.

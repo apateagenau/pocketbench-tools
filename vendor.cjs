@@ -1,0 +1,4 @@
+const fs=require('fs'),es=require('esbuild')
+for(let [src,dest] of [['jszip/dist/jszip.min.js','zip'],['html2canvas/dist/html2canvas.min.js','capture'],['docx-preview/dist/docx-preview.min.js','preview']])fs.copyFileSync('node_modules/'+src,'docs/'+dest+'.js')
+for(let [src,dest] of [['pdf','reader'],['pdf.worker','worker']])es.buildSync({entryPoints:['node_modules/pdfjs-dist/build/'+src+'.mjs'],format:'iife',globalName:src=='pdf'?'PDFReader':'pdfjsWorker',outfile:'docs/'+dest+'.js',minify:true,define:{'import.meta.url':'document.baseURI'}})
+fs.appendFileSync('docs/licenses.txt',['docx-preview/LICENSE','pdfjs-dist/LICENSE','html2canvas/LICENSE','jszip/LICENSE.markdown'].map(p=>'\n'+p+'\n'+fs.readFileSync('node_modules/'+p,'utf8')).join(''))

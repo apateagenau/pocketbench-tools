@@ -1,0 +1,10 @@
+en|Word to PDF|PDF to Word|Choose a DOCX file. This creates a picture-based PDF. Check page breaks and fonts before sharing.|Text becomes editable DOCX paragraphs. Scanned pages stay as images. For complex layouts, choose page images.|Keep every page as an image
+es|Word a PDF|PDF a Word|Elige un DOCX. El PDF se crea con imágenes. Revisa las fuentes y los saltos de página.|El texto se convierte en párrafos editables. Las páginas escaneadas se conservan como imágenes.|Guardar todas las páginas como imágenes
+pt|Word para PDF|PDF para Word|Escolha um DOCX. O PDF será feito de imagens. Confira fontes e quebras de página.|O texto vira parágrafos editáveis. Páginas digitalizadas permanecem como imagens.|Manter todas as páginas como imagens
+fr|Word en PDF|PDF en Word|Choisissez un DOCX. Le PDF contient des images. Vérifiez les polices et sauts de page.|Le texte devient modifiable. Les pages numérisées restent des images.|Conserver chaque page sous forme d’image
+hi|Word से PDF|PDF से Word|DOCX चुनें। PDF पेज चित्रों के रूप में बनेंगे। फ़ॉन्ट और पेज की जाँच करें।|टेक्स्ट में बदलाव कर सकेंगे। स्कैन किए गए पेज चित्र ही रहेंगे।|हर पेज चित्र के रूप में रखें
+zh|Word 转 PDF|PDF 转 Word|选择 DOCX 文件。输出的 PDF 由图片组成。请检查字体和分页。|文字转为可编辑段落，扫描页保留为图片。复杂排版建议选择图片模式。|将每页保存为图片
+ar|تحويل Word إلى PDF|تحويل PDF إلى Word|اختر ملف DOCX. يتكون ملف PDF من صور. راجع الخطوط وفواصل الصفحات.|يتحول النص إلى فقرات قابلة للتحرير وتبقى الصفحات الممسوحة ضوئيًا صورًا.|حفظ كل صفحة كصورة
+ur|Word سے PDF|PDF سے Word|DOCX فائل چنیں۔ PDF تصاویر پر مبنی ہوگی۔ فونٹ اور صفحات چیک کریں۔|متن قابل تدوین ہوگا۔ اسکین کیے گئے صفحات تصاویر رہیں گے۔|تمام صفحات بطور تصویر محفوظ کریں
+bn|Word থেকে PDF|PDF থেকে Word|DOCX বাছুন। PDF ছবির আকারে তৈরি হবে। ফন্ট ও পৃষ্ঠা যাচাই করুন।|লেখা সম্পাদনা করা যাবে। স্ক্যান করা পৃষ্ঠা ছবি হিসেবেই থাকবে।|প্রতি পৃষ্ঠা ছবি হিসেবে রাখুন
+id|Word ke PDF|PDF ke Word|Pilih DOCX. PDF berisi gambar. Periksa huruf dan batas halaman.|Teks menjadi paragraf yang dapat diedit. Halaman pindaian tetap berupa gambar.|Simpan semua halaman sebagai gambar

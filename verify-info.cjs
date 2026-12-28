@@ -8,7 +8,7 @@ await p.goto(base+"index.html")
 let links=await p.locator('header option').evaluateAll(els=>els.map(e=>e.value))
 assert.equal(links.length,20)
 for(let link of links){
-await p.goto(base+link)
+await p.goto(new URL(link,base).href)
 let lang=await p.locator('html').getAttribute('lang')
 let entries=await p.locator('footer .languages').nth(1).locator('a').evaluateAll(els=>els.map(e=>e.href))
 assert.equal(entries.length,3)

@@ -15,14 +15,14 @@ await p.goto(base+'index.html')
 let links=await p.locator('header option').evaluateAll(els=>els.map(e=>e.value))
 assert.equal(links.length,20)
 for(let link of links){
-await p.goto(base+link)
+await p.goto(new URL(link,base).href)
 assert.equal(await p.locator('.grid a').count(),50)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),link)
 }
-for (let language of links.filter((x,j)=>j%Number(process.env.PARTS||1)==Number(process.env.PART||0))){await p.goto(base+language)
-if(language=='index.html') {await p.fill('#q','merge');assert.equal(await p.locator('.grid a:visible').count(),1)
+for (let language of links.filter((x,j)=>j%Number(process.env.PARTS||1)==Number(process.env.PART||0))){await p.goto(new URL(language,base).href)
+if(['index.html','/'].includes(language)) {await p.fill('#q','merge');assert.equal(await p.locator('.grid a:visible').count(),1)
 }await p.setViewportSize({width:1240,height:900});await p.fill('#q','')
-if(!remote&&language=="index.html")await p.screenshot({path:'screen.png'})
+if(!remote&&['index.html','/'].includes(language))await p.screenshot({path:'screen.png'})
 let png=await p.screenshot(),pdf=await PDFDocument.create();pdf.addPage().drawText('Test PocketBench');pdf.addPage().drawImage(await pdf.embedPng(png),{width:400,height:300})
 const file={name:'x.pdf',mimeType:'application/pdf',buffer:Buffer.from(await pdf.save())},img={name:'test.png',mimeType:'image/png',buffer:png}
 for(let slug of await p.locator('.grid a').evaluateAll(els=>els.map(e=>e.href))){

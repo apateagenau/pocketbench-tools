@@ -37,7 +37,12 @@ s=s.replace(/((?:href|value)=["'])([-a-z0-9]+\.html)(?=[#'"])/g,(_,prefix,f)=>pr
 s=s.replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))
 assert(s.includes('rel=canonical href="'+root.slice(0,-1)+route(file)+'"'),file)
 assert(!s.includes(original))
-if(file==='index.html')s=s.replace('<meta charset=utf-8>','<meta charset=utf-8>'+tags)
+if(file==='index.html'){
+ // Search Console requires explicit head boundaries for ownership tags.
+ s=s.replace('<meta charset=utf-8>','<head><meta charset=utf-8>'+tags)
+    .replace('<header>','</head><body><header>').replace('</html>','</body></html>')
+ assert(s.includes('<head><meta charset=utf-8>'+tags) && s.includes('</head><body><header>') && s.endsWith('</body></html>'))
+}
 fs.writeFileSync(dest,s);pages++
 }else if(file==='sitemap.xml'){
 const xml=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root).replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))

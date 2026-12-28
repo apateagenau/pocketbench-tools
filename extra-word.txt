@@ -1,0 +1,10 @@
+sw|Word kuwa PDF|PDF kuwa Word|Chagua DOCX. PDF itakuwa picha za kurasa. Kagua maandishi na mipaka ya kurasa.|Unaweza kuhariri maandishi. Kurasa zilizochanganuliwa zinabaki picha.|Hifadhi kurasa zote kama picha
+ha|Word zuwa PDF|PDF zuwa Word|Zaɓi DOCX. PDF zai ƙunshi hotunan shafuka. Duba rubutu da iyakokin shafi.|Ana iya gyara rubutu. Shafukan da aka ɗauka da na’urar daukar hoto za su kasance hotuna.|Ajiye kowane shafi a matsayin hoto
+pl|Word do PDF|PDF do Worda|Wybierz DOCX. PDF zawiera obrazy stron. Sprawdź czcionki i podział stron.|Tekst można edytować. Skany pozostają obrazami.|Zachowaj każdą stronę jako obraz
+ro|Word în PDF|PDF în Word|Alege un DOCX. PDF-ul conține imagini. Verifică fonturile și paginarea.|Textul poate fi editat. Paginile scanate rămân imagini.|Păstrează fiecare pagină ca imagine
+uk|Word у PDF|PDF у Word|Виберіть DOCX. PDF міститиме зображення сторінок. Перевірте шрифти й розриви сторінок.|Текст можна редагувати. Скани залишаться зображеннями.|Зберегти кожну сторінку як зображення
+tr|Word’den PDF’ye|PDF’den Word’e|DOCX seçin. PDF sayfa resimlerinden oluşur. Yazı tiplerini ve sayfa sonlarını kontrol edin.|Metin düzenlenebilir. Taranan sayfalar resim olarak kalır.|Tüm sayfaları resim olarak kaydet
+vi|Word sang PDF|PDF sang Word|Chọn DOCX. PDF gồm các ảnh chụp trang. Kiểm tra phông chữ và ngắt trang.|Có thể sửa văn bản. Trang quét vẫn là hình ảnh.|Lưu mỗi trang dưới dạng ảnh
+th|Word เป็น PDF|PDF เป็น Word|เลือก DOCX ไฟล์ PDF จะเป็นรูปภาพ ตรวจสอบแบบอักษรและการแบ่งหน้า|แก้ไขข้อความได้ หน้าที่สแกนยังเป็นรูปภาพ|เก็บทุกหน้าเป็นรูปภาพ
+ta|Word முதல் PDF வரை|PDF முதல் Word வரை|DOCX தேர்வு செய்யவும். PDF படங்களால் உருவாகும். எழுத்துருக்களையும் பக்கங்களையும் சரிபார்க்கவும்.|உரையை மாற்றலாம். ஸ்கேன் செய்த பக்கங்கள் படங்களாகவே இருக்கும்.|ஒவ்வொரு பக்கத்தையும் படமாகச் சேமி
+ru|Word в PDF|PDF в Word|Выберите DOCX. PDF будет состоять из изображений. Проверьте шрифты и разрывы страниц.|Текст можно редактировать. Сканы останутся изображениями.|Сохранить все страницы как изображения

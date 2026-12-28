@@ -40,7 +40,7 @@ function clear(){if(url)URL.revokeObjectURL(url);out.replaceChildren()}
 form.oninput=clear
 function download(blob,ext){
 url=URL.createObjectURL(blob)
-if(!['pdf','docx'].includes(ext)){let im=new Image();im.src=url;im.alt=t[59];out.append(im)}
+if(['jpeg','png','webp'].includes(ext)){let im=new Image();im.src=url;im.alt=t[59];out.append(im)}
 let a=document.createElement('a');a.href=url;a.download='pocketbench-'+i+'.'+ext;a.className='download'
 a.textContent=t[37]+' · '+ext.toUpperCase()+' · '+Math.ceil(blob.size/1000)+' KB';out.append(a)
 }
@@ -51,7 +51,8 @@ try{let c=canvas(w||Math.max(1,Math.round(img.width*(h||img.height)/img.height))
 let g=c.getContext('2d');if(white){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,c.width,c.height);return c}finally{img.close()}
 }
 const encode=(c,type='jpeg',q=.92)=>new Promise((yes,no)=>c.toBlob(b=>b&&b.type=='image/'+type?yes(b):no(), 'image/'+type,q))
-form.onsubmit=async e=>{
+if(i>=24)runExtra({i,t,form,add,field,out,clear,download,load,canvas,encode,draw,$})
+else form.onsubmit=async e=>{
 e.preventDefault();clear();let files=[...($('#files')?.files||[])],text=$('#txt')?.value
 const number=id=>$('#'+id).valueAsNumber
 form.inert=true;out.textContent='…'

@@ -4,6 +4,11 @@ let remote=process.env.SITE,base=remote||require('url').pathToFileURL(require('p
 let browser=await chromium.launch(process.env.CI?{}:{executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
 try{
 let p=await browser.newPage({viewport:{width:360,height:800}})
+if(remote)await p.route('**/*',route=>{
+const u=new URL(route.request().url())
+if(['blob:','data:','about:'].includes(u.protocol)||u.origin===new URL(base).origin)return route.continue()
+return route.abort()
+})
 p.on('console',m=>{if(m.type()=='error')console.error(m.text())});p.on('pageerror',e=>console.log(e))
 await p.goto(base+'index.html')
 let links=await p.locator('header option').evaluateAll(els=>els.map(e=>e.value))

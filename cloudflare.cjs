@@ -1,0 +1,33 @@
+// Build a separate Pages distribution. No API tokens or login data enter the bundle.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+process.chdir(__dirname)
+const root=process.env.POCKETBENCH_URL
+if(!/^https:\/\/[a-z0-9-]+\.pages\.dev\/$/.test(root||''))throw Error('Set POCKETBENCH_URL to the production https://…pages.dev/ address including the final slash.')
+const output='cloud-dist'
+fs.mkdirSync(output,{recursive:true})
+const original='https://apateagenau.github.io/pocketbench-tools/'
+const route=f=>f==='index.html'?'/':'/'+f.replace(/\.html$/,'')
+let pages=0
+for(const entry of fs.readdirSync('docs',{withFileTypes:true})){
+assert(entry.isFile())
+let file=entry.name,dest=path.join(output,file)
+if(file.endsWith('.html')){
+let s=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root)
+s=s.replace(/((?:href|value)=["'])([-a-z0-9]+\.html)(?=[#'"])/g,(_,prefix,f)=>prefix+route(f))
+s=s.replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))
+assert(s.includes('rel=canonical href="'+root.slice(0,-1)+route(file)+'"'),file)
+assert(!s.includes(original))
+fs.writeFileSync(dest,s);pages++
+}else if(file==='sitemap.xml'){
+const xml=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root).replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))
+assert(!xml.includes('.html<'));fs.writeFileSync(dest,xml)
+}else if(file==='robots.txt')fs.writeFileSync(dest,'User-agent: *\nAllow: /\nSitemap: '+root+'sitemap.xml\n')
+else fs.copyFileSync('docs/'+file,dest)
+}
+assert.equal(pages,1042)
+const listed=[...fs.readFileSync(output+'/sitemap.xml','utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m=>m[1])
+assert.equal(new Set(listed).size,pages)
+for(const u of listed){assert(u.startsWith(root));assert(fs.existsSync(output+'/'+(u.slice(root.length)||'index')+'.html'))}
+fs.writeFileSync(output+'/404.html','<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · PocketBench</title><link rel=stylesheet href="/style.css"><article><h1>404</h1><a href="/">← PocketBench</a></article>')
+fs.writeFileSync(output+'/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n')
+console.log('Verified '+pages+' Cloudflare routes.')

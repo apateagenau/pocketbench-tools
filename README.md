@@ -18,3 +18,8 @@ Choose a language to get started. The site offers twenty languages.
 ## Development
 
 The site runs directly from docs. Use Node 24, npm ci and node build.cjs to regenerate the HTML. Edit the browser logic and styles in docs. The website uses no remote conversion services. Set SITE_BASE to an HTTPS address ending in a slash before building for a different host. After installing Chromium with npx playwright install chromium, run CI=true node suite.cjs on Linux. Report problems with the tool name, language and browser. Please leave private files out of reports.
+## Cloudflare Pages
+
+Connect only this repository. Use main as the production branch, node cloudflare.cjs as the build command and cloud-dist as the output directory. Set POCKETBENCH_URL to the confirmed HTTPS production address ending in a slash. The checked-in docs directory remains usable on GitHub Pages and offline. The Cloudflare build generates clean links and checks every canonical URL. The private dashboard is outside the repository.
+
+Run node verify-info.cjs to check the language and mobile width of the About, Privacy and Contact destinations.

@@ -9,6 +9,7 @@ await p.locator('form button').click()
 await p.waitForFunction(()=>!document.querySelector('form').inert)
 return p.locator('#result').innerText()
 }
+if(process.env.SITE)await p.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort())
 await p.goto(base+'split-bill.html')
 for(const [sum,people,expected] of [['10','3','1 × 3.34 + 2 × 3.33'],['0.01','4','1 × 0.01 + 3 × 0.00'],['100','4','25.00 / 1']]){
 await p.fill('#a',sum);await p.fill('#b',people);assert((await submit()).endsWith(expected))}

@@ -4,6 +4,7 @@ const base=process.env.SITE||require('node:url').pathToFileURL(path.resolve('doc
 const browser=await chromium.launch(process.env.CI?{}:{executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
 try{
 let p=await browser.newPage({viewport:{width:360,height:780}})
+if(process.env.SITE)await p.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort())
 await p.goto(base+"index.html")
 let links=await p.locator('header option').evaluateAll(els=>els.map(e=>e.value))
 assert.equal(links.length,20)

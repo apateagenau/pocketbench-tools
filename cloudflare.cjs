@@ -7,7 +7,7 @@ const output='cloud-dist'
 fs.mkdirSync(output,{recursive:true})
 const original='https://apateagenau.github.io/pocketbench-tools/'
 const route=f=>f==='index.html'?'/':'/'+f.replace(/\.html$/,'')
-// Verification metadata only. No advertising or analytics scripts.
+const ads=require('./ads.cjs')
 const verification=require('./verification.json')
 const {googleFile}=verification
 delete verification.googleFile
@@ -43,6 +43,7 @@ if(file==='index.html'){
     .replace('<header>','</head><body><header>').replace('</html>','</body></html>')
  assert(s.includes('<head><meta charset=utf-8>'+tags) && s.includes('</head><body><header>') && s.endsWith('</body></html>'))
 }
+if(root==='https://pocketbench-tools.pages.dev/')s=ads(file,s,verification['google-adsense-account'])
 fs.writeFileSync(dest,s);pages++
 }else if(file==='sitemap.xml'){
 const xml=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root).replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))

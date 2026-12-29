@@ -32,14 +32,32 @@ assert.equal(count,1020)
    const labels=document.querySelector('#save-hint').dataset.labels.split('|')
    return [['Chrome','Win32',0],['Safari','MacIntel',0],['iPhone Safari','iPhone',5],['Safari','MacIntel',5],['Android Chrome','Linux',3],['Android EdgA','Linux',4],['Android Firefox','Linux',3],['iPhone CriOS','iPhone',5]].map(args=>saveHint(...args,labels))
   })
-  assert.deepEqual(expected,['Ctrl + D','⌘ D','Share → Add Bookmark','Share → Add Bookmark','⋮ → ☆','Menu → Favorites','Menu → Add Bookmark','Menu → Add Bookmark'])
+  assert.deepEqual(expected,['Ctrl + D','⌘ D','Share → Add Bookmark','Share → Add Bookmark','⋮ → ☆ Add Bookmark','Menu → Favorites','Menu → Add Bookmark','⋯ → Add Bookmark'])
+  const readHint=()=>p.locator('#save-hint bdi').innerText()
+  assert.equal(await readHint(),'Menu → Add Bookmark')
+  await p.setViewportSize({width:1080,height:720})
+  await p.waitForFunction(()=>document.querySelector('#save-hint bdi').textContent==='Ctrl + D')
+  await p.setViewportSize({width:375,height:820})
+  await p.waitForFunction(()=>document.querySelector('#save-hint bdi').textContent==='Menu → Add Bookmark')
+  for(const [ua,expectedHint,width] of [
+   ['Mozilla/5.0 (iPhone) Version/18.0 Mobile Safari/604.1','Share → Add Bookmark',390],
+   ['Mozilla/5.0 (Linux; Android 14) Chrome/136 Mobile Safari/537.36','⋮ → ☆ Add Bookmark',840],
+   ['Mozilla/5.0 (Windows NT 10.0) Chrome/136 Safari/537.36','Menu → Add Bookmark',900]
+  ]){
+   const device=await browser.newPage({userAgent:ua,hasTouch:true,isMobile:true,viewport:{width,height:800},serviceWorkers:'block'})
+   await require('./release-fixture.cjs')(device)
+   await device.goto(origin+'/compress-image')
+   assert.equal(await device.locator('#save-hint bdi').innerText(),expectedHint)
+   if(process.env.VISUAL_CHECK&&width===390)await device.screenshot({path:'../phone-hint.png',clip:{x:0,y:0,width:390,height:150}})
+   await device.close()
+  }
   await p.selectOption('header select','/ar-index')
   await p.waitForURL(origin+'/ar-index')
   const links=await p.locator('header option').evaluateAll(es=>es.map(e=>e.value))
   assert.equal(links.length,20)
   for(const link of links){
    await p.goto(origin+link)
-   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#save-hint bdi').textContent.length>0),link)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#save-hint bdi').textContent.length>0&&!/Ctrl|⌘/.test(document.querySelector('#save-hint bdi').textContent)),link)
   }
   await p.setViewportSize({width:1100,height:720})
   await p.goto(origin+'/word-to-pdf')

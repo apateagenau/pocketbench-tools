@@ -22,21 +22,37 @@ if(languageMenu)languageMenu.addEventListener('change',()=>{
  const next=new URL(languageMenu.value,location.href)
  if(next.origin===location.origin&&next.protocol===location.protocol)location.assign(next.href)
 })
-function saveHint(ua,platform,touch,labels){
+function saveHint(ua,platform,touch,labels,compact=false,mobile=false){
  const [share,bookmark,menu,favorites]=labels
  const apple=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(platform)&&touch>1)
- if(apple&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua))return share+' → '+bookmark
- if(apple||/Android|Mobi/.test(ua)){
+ const android=/Android/.test(ua)
+ const generic=menu+' → '+bookmark
+ if(apple||android||mobile||/Mobi|Tablet/.test(ua)){
   if(/EdgA|EdgiOS/.test(ua))return menu+' → '+favorites
-  if(/Firefox|FxiOS|CriOS/.test(ua))return menu+' → '+bookmark
-  if(/SamsungBrowser/.test(ua))return '☆'
-  if(/Chrome/.test(ua))return '⋮ → ☆'
-  return menu+' → '+bookmark
+  if(/Firefox|FxiOS/.test(ua))return generic
+  if(/CriOS/.test(ua))return '⋯ → '+bookmark
+  if(/SamsungBrowser/.test(ua))return '☆ '+bookmark
+  if(apple&&/Safari/.test(ua)&&!/OPiOS|DuckDuckGo/.test(ua))return share+' → '+bookmark
+  if(android&&/Chrome/.test(ua)&&!/OPR|; wv|DuckDuckGo/.test(ua))return '⋮ → ☆ '+bookmark
+  return generic
  }
- return /Mac/.test(platform||ua)?'⌘ D':'Ctrl + D'
+ // Responsive previews can keep the desktop user agent and keyboard settings.
+ if(compact)return generic
+ if(/Mac/.test(platform||ua))return '⌘ D'
+ return /Win|Linux|CrOS/.test(platform+' '+ua)?'Ctrl + D':generic
 }
 const hint=$('#save-hint')
-if(hint)hint.querySelector('bdi').textContent=saveHint(navigator.userAgent,navigator.platform,navigator.maxTouchPoints,hint.dataset.labels.split('|'))
+if(hint){
+ const compact=matchMedia('(max-width: 760px), (pointer: coarse), (hover: none)')
+ const updateHint=()=>{
+  const target=hint.querySelector('bdi')
+  target.textContent=saveHint(navigator.userAgent,navigator.platform,navigator.maxTouchPoints,hint.dataset.labels.split('|'),compact.matches,navigator.userAgentData?.mobile)
+  target.dir='ltr'
+ }
+ updateHint()
+ if(compact.addEventListener)compact.addEventListener('change',updateHint)
+ else compact.addListener(updateHint)
+}
 if(i<0){
 const filter=()=>{let n=0,cat=all('nav button').indexOf($('.active'))
 for(const a of all('.grid a')){

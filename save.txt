@@ -1,0 +1,20 @@
+en|Save for later|Share|Add Bookmark|Menu|Favorites
+fr|Garder pour plus tard|Partager|Ajouter un signet|Menu|Favoris
+es|Guardar para después|Compartir|Añadir marcador|Menú|Favoritos
+pt|Salvar para depois|Compartilhar|Adicionar favorito|Menu|Favoritos
+id|Simpan untuk nanti|Bagikan|Tambah markah|Menu|Favorit
+zh|收藏备用|分享|添加书签|菜单|收藏夹
+hi|बाद के लिए सहेजें|शेयर करें|बुकमार्क जोड़ें|मेन्यू|पसंदीदा
+ar|احفظه لوقت لاحق|مشاركة|إضافة إشارة مرجعية|القائمة|المفضلة
+bn|পরে দেখার জন্য রাখুন|শেয়ার|বুকমার্ক যোগ করুন|মেনু|পছন্দসই
+ur|بعد کے لیے محفوظ کریں|شیئر|بک مارک شامل کریں|مینو|پسندیدہ
+sw|Hifadhi kwa baadaye|Shiriki|Ongeza alamisho|Menyu|Vipendwa
+ha|Ajiye don gaba|Raba|Ƙara alama|Jerin zaɓi|Waɗanda aka fi so
+pl|Zapisz na później|Udostępnij|Dodaj zakładkę|Menu|Ulubione
+ro|Salvează pentru mai târziu|Partajează|Adaugă marcaj|Meniu|Preferințe
+uk|Зберегти на потім|Поділитися|Додати закладку|Меню|Уподобання
+tr|Sonrası için kaydet|Paylaş|Yer imi ekle|Menü|Sık kullanılanlar
+vi|Lưu để dùng sau|Chia sẻ|Thêm dấu trang|Trình đơn|Mục yêu thích
+th|บันทึกไว้ใช้ภายหลัง|แชร์|เพิ่มที่คั่นหน้า|เมนู|รายการโปรด
+ta|பின்னர் பயன்படுத்தச் சேமிக்கவும்|பகிர்|புக்மார்க் சேர்|மெனு|பிடித்தவை
+ru|Сохранить на потом|Поделиться|Добавить закладку|Меню|Избранное

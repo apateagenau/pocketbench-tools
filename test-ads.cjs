@@ -9,7 +9,7 @@ for(const f of fs.readdirSync('docs').filter(f=>f.endsWith('.html'))){
  assert(!read('docs').includes('adsbygoogle.js'))
  if(eligible){
   const head=s.split('</head>')[0]
-  assert(head.includes('<head>')&&head.includes('adsbygoogle.js?client='+publisher+'" crossorigin="anonymous"'),f)
+  assert(head.includes('<head>')&&head.includes('adsbygoogle.js?client='+publisher+'"')&&head.includes('s.crossOrigin="anonymous"')&&head.includes('s.async=true'),f)
   ads++
  }
  if(f==='privacy.html'||f.endsWith('-info.html')){

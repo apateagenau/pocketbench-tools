@@ -28,3 +28,9 @@ Connect only this repository. Use main as the production branch, node cloudflare
 Run node verify-info.cjs to check the language and mobile width of the About, Privacy and Contact destinations.
 
 Run node media-test.cjs for sample audio, video and scanned PDF checks. After the Cloudflare build, run node check-release.cjs and node test-ads.cjs to check internal routes, mobile layouts and ad placement without contacting ad networks.
+
+## Release security
+
+The production build emits HTTPS and framing policies through Cloudflare Pages and adds a content security policy to each application page. Keep user inputs out of generated script blocks. Trusted scripts load local converters. Ad-supported pages also trust Google's client and its descendants. The downloadable offline build has no advertising scripts.
+
+Run node security-test.cjs after building cloud-dist. Set LOCAL_RELEASE=1 when running node suite.cjs to exercise the production headers and pages with requests intercepted locally. The fixture substitutes an empty response for the ad script. No test should request or interact with real ads.

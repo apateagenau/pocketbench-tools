@@ -7,6 +7,7 @@ const output='cloud-dist'
 fs.mkdirSync(output,{recursive:true})
 const original='https://apateagenau.github.io/pocketbench-tools/'
 const route=f=>f==='index.html'?'/':'/'+f.replace(/\.html$/,'')
+const {protect,headers}=require('./security.cjs')
 const ads=require('./ads.cjs')
 const verification=require('./verification.json')
 const {googleFile}=verification
@@ -30,6 +31,7 @@ if(verification['google-adsense-account']){
 let pages=0
 for(const entry of fs.readdirSync('docs',{withFileTypes:true})){
 assert(entry.isFile())
+assert(/^(?:[a-z0-9-]+[.]html|[0-9a-f]{32}[.]txt|_redirects|(?:app|capture|extra|pdf|practical|preview|qr|reader|word|worker|zip)[.]js|(?:mark|bench)[.]svg|licenses[.]txt|robots[.]txt|sitemap[.]xml|style[.]css)$/.test(entry.name),'Unapproved public asset: '+entry.name)
 let file=entry.name,dest=path.join(output,file)
 if(file.endsWith('.html')){
 let s=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root)
@@ -44,7 +46,7 @@ if(file==='index.html'){
  assert(s.includes('<head><meta charset=utf-8>'+tags) && s.includes('</head><body><header>') && s.endsWith('</body></html>'))
 }
 if(root==='https://pocketbench-tools.pages.dev/')s=ads(file,s,verification['google-adsense-account'])
-fs.writeFileSync(dest,s);pages++
+fs.writeFileSync(dest,protect(s));pages++
 }else if(file==='sitemap.xml'){
 const xml=fs.readFileSync('docs/'+file,'utf8').replaceAll(original,root).replace(/(https:\/\/[-a-z0-9]+\.pages\.dev)\/([-a-z0-9]+\.html)/g,(_,host,f)=>host+route(f))
 assert(!xml.includes('.html<'));fs.writeFileSync(dest,xml)
@@ -56,5 +58,5 @@ const listed=[...fs.readFileSync(output+'/sitemap.xml','utf8').matchAll(/<loc>(.
 assert.equal(new Set(listed).size,pages)
 for(const u of listed){assert(u.startsWith(root));assert(fs.existsSync(output+'/'+(u.slice(root.length)||'index')+'.html'))}
 fs.writeFileSync(output+'/404.html','<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · PocketBench</title><link rel=stylesheet href="/style.css"><article><h1>404</h1><a href="/">← PocketBench</a></article>')
-fs.writeFileSync(output+'/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n')
+fs.writeFileSync(output+'/_headers',headers)
 console.log('Verified '+pages+' Cloudflare routes.')

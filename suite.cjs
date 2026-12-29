@@ -1,11 +1,12 @@
 const validate=require('./assert-results.cjs')
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert'),{PDFDocument}=require('pdf-lib')
 ;(async()=>{
-let remote=process.env.SITE,base=remote||require('url').pathToFileURL(require('path').resolve('docs')+'/').href
+let remote=process.env.LOCAL_RELEASE?"https://pocketbench-tools.pages.dev/":process.env.SITE,base=remote||require('url').pathToFileURL(require('path').resolve('docs')+'/').href
 let browser=await chromium.launch(process.env.CI?{}:{executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
 try{
 let p=await browser.newPage({viewport:{width:360,height:800}})
-if(remote)await p.route(/^https?:\/\//,route=>{
+if(process.env.LOCAL_RELEASE)await require('./release-fixture.cjs')(p)
+else if(remote)await p.route(/^https?:\/\//,route=>{
 const u=new URL(route.request().url())
 if(['blob:','data:','about:'].includes(u.protocol)||u.origin===new URL(base).origin)return route.continue()
 return route.abort()

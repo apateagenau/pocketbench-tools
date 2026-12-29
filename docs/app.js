@@ -17,6 +17,26 @@ for(let v=first;v<=last;v++)out.push(v-1)
 return out
 }
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const languageMenu=$('header select')
+if(languageMenu)languageMenu.addEventListener('change',()=>{
+ const next=new URL(languageMenu.value,location.href)
+ if(next.origin===location.origin&&next.protocol===location.protocol)location.assign(next.href)
+})
+function saveHint(ua,platform,touch,labels){
+ const [share,bookmark,menu,favorites]=labels
+ const apple=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(platform)&&touch>1)
+ if(apple&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua))return share+' → '+bookmark
+ if(apple||/Android|Mobi/.test(ua)){
+  if(/EdgA|EdgiOS/.test(ua))return menu+' → '+favorites
+  if(/Firefox|FxiOS|CriOS/.test(ua))return menu+' → '+bookmark
+  if(/SamsungBrowser/.test(ua))return '☆'
+  if(/Chrome/.test(ua))return '⋮ → ☆'
+  return menu+' → '+bookmark
+ }
+ return /Mac/.test(platform||ua)?'⌘ D':'Ctrl + D'
+}
+const hint=$('#save-hint')
+if(hint)hint.querySelector('bdi').textContent=saveHint(navigator.userAgent,navigator.platform,navigator.maxTouchPoints,hint.dataset.labels.split('|'))
 if(i<0){
 const filter=()=>{let n=0,cat=all('nav button').indexOf($('.active'))
 for(const a of all('.grid a')){

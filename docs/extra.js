@@ -52,13 +52,7 @@ switch(i){
 case 34:return lines.sort(new Intl.Collator(t[0],{numeric:true}).compare).join('\n')
 case 35:return [...new Set(lines)].join('\n')
 case 36:return lines.map(v=>v.trim().replace(/\s+/gu,' ')).join('\n').trim()
-case 37:return s.normalize('NFC').toLocaleLowerCase(t[0]).trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')
 case 38:return s.replaceAll($('#find').value,()=>$('#replace').value)
-case 39:{let counts=new Map()
-for(let v of new Intl.Segmenter(t[0],{granularity:'word'}).segment(s.toLocaleLowerCase(t[0])))if(v.isWordLike)counts.set(v.segment,(counts.get(v.segment)||0)+1)
-return [...counts].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' × '+n).join('\n')}
-case 40:for(let k=lines.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[lines[k],lines[j]]=[lines[j],lines[k]]}return lines.join('\n')
-case 41:return lines.reverse().join('\n')
 case 42:return [...new Set(s.match(/[\w.+%-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,63}\b/gi)||[])].join('\n')
 case 43:{let a=new Set(lines),b=new Set($('#other').value.split('\n'))
 return [[a,b,'A − B'],[b,a,'B − A'],[a,b,'A ∩ B']].map(([left,right,label],k)=>label+'\n'+[...left].filter(x=>right.has(x)===(k===2)).join('\n')).join('\n\n')}
@@ -67,7 +61,6 @@ case 45:return JSON.stringify(parseCSV(s),null,2)
 case 46:{let arr=JSON.parse(s);check(Array.isArray(arr)&&arr.length&&arr.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))
 let keys=[...new Set(arr.flatMap(x=>Object.keys(x)))];check(keys.length&&keys.length*arr.length<2000000)
 return [keys,...arr.map(r=>keys.map(k=>Object.hasOwn(r,k)?r[k]:''))].map(row=>row.map(x=>{let v=x==null?'':typeof x==='object'?JSON.stringify(x):String(x);if(typeof x==='string'&&/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
-case 47:return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 case 48:return reverse?decodeURIComponent(s):encodeURIComponent(s)
 case 49:return reverse?new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),v=>v.charCodeAt(0))):btoa(Array.from(new TextEncoder().encode(s),v=>String.fromCharCode(v)).join(''))
 }}

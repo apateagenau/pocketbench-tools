@@ -1,19 +1,22 @@
 # PocketBench
 
-[Open PocketBench](https://apateagenau.github.io/pocketbench-tools/)
+[Open PocketBench](https://pocketbench-tools.pages.dev/)
 
 Fifty free tools for everyday work. Photos, documents and text stay in your browser. No account required.
 
-- [Shrink a photo to a size limit](https://apateagenau.github.io/pocketbench-tools/compress-image.html), resize it or change its format.
-- [Combine PDFs](https://apateagenau.github.io/pocketbench-tools/merge-pdf.html), extract selected pages or turn photos into a PDF.
+- [Shrink a photo to a size limit](https://pocketbench-tools.pages.dev/compress-image), resize it or change its format.
+- [Combine PDFs](https://pocketbench-tools.pages.dev/merge-pdf), extract selected pages or turn photos into a PDF.
 - Convert Word DOCX files to image-based PDFs or extract PDF text into Word. Scans remain images.
+- Compress video in real time using browser-supported MP4 or WebM recording. Keep the tab active and compare the output size before sharing.
+- Shrink scanned PDFs using JPEG pages or export individual pages to JPG. Keep the original for searchable text, links and forms.
+- Fit a signature onto a white JPEG canvas or check completed years on a specific date.
 - Make QR codes, count words, split bills and count days.
 
 Convert quantities, edit text, compare lists and process CSV or JSON without sending data to a server.
 
 Choose a language to get started. The site offers twenty languages.
 
-[English](https://apateagenau.github.io/pocketbench-tools/index.html) · [简体中文](https://apateagenau.github.io/pocketbench-tools/zh-index.html) · [हिन्दी](https://apateagenau.github.io/pocketbench-tools/hi-index.html) · [Español](https://apateagenau.github.io/pocketbench-tools/es-index.html) · [العربية](https://apateagenau.github.io/pocketbench-tools/ar-index.html) · [Français](https://apateagenau.github.io/pocketbench-tools/fr-index.html) · [Português](https://apateagenau.github.io/pocketbench-tools/pt-index.html) · [বাংলা](https://apateagenau.github.io/pocketbench-tools/bn-index.html) · [Bahasa Indonesia](https://apateagenau.github.io/pocketbench-tools/id-index.html) · [اردو](https://apateagenau.github.io/pocketbench-tools/ur-index.html)
+[English](https://pocketbench-tools.pages.dev/) · [简体中文](https://pocketbench-tools.pages.dev/zh-index) · [हिन्दी](https://pocketbench-tools.pages.dev/hi-index) · [Español](https://pocketbench-tools.pages.dev/es-index) · [العربية](https://pocketbench-tools.pages.dev/ar-index) · [Français](https://pocketbench-tools.pages.dev/fr-index) · [Português](https://pocketbench-tools.pages.dev/pt-index) · [বাংলা](https://pocketbench-tools.pages.dev/bn-index) · [Bahasa Indonesia](https://pocketbench-tools.pages.dev/id-index) · [اردو](https://pocketbench-tools.pages.dev/ur-index)
 
 ## Development
 
@@ -23,3 +26,5 @@ The site runs directly from docs. Use Node 24, npm ci and node build.cjs to rege
 Connect only this repository. Use main as the production branch, node cloudflare.cjs as the build command and cloud-dist as the output directory. Set POCKETBENCH_URL to the confirmed HTTPS production address ending in a slash. The checked-in docs directory remains usable on GitHub Pages and offline. The Cloudflare build generates clean links and checks every canonical URL. The private dashboard is outside the repository.
 
 Run node verify-info.cjs to check the language and mobile width of the About, Privacy and Contact destinations.
+
+Run node media-test.cjs for sample audio, video and scanned PDF checks. After the Cloudflare build, run node check-release.cjs and node test-ads.cjs to check internal routes, mobile layouts and ad placement without contacting ad networks.

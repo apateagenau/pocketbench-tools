@@ -22,15 +22,19 @@ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),li
 for (let language of links.filter((x,j)=>j%Number(process.env.PARTS||1)==Number(process.env.PART||0))){await p.goto(new URL(language,base).href)
 if(['index.html','/'].includes(language)) {await p.fill('#q','merge');assert.equal(await p.locator('.grid a:visible').count(),1)
 }await p.setViewportSize({width:1240,height:900});await p.fill('#q','')
-if(!remote&&['index.html','/'].includes(language))await p.screenshot({path:'screen.png'})
+
 let png=await p.screenshot(),pdf=await PDFDocument.create();pdf.addPage().drawText('Test PocketBench');pdf.addPage().drawImage(await pdf.embedPng(png),{width:400,height:300})
 const file={name:'x.pdf',mimeType:'application/pdf',buffer:Buffer.from(await pdf.save())},img={name:'test.png',mimeType:'image/png',buffer:png}
 for(let slug of await p.locator('.grid a').evaluateAll(els=>els.map(e=>e.href))){
 await p.goto(slug);let i=await p.evaluate(()=>i);assert.equal(await p.locator('form button').count(),1,slug)
+if([37,39,40,41,47].includes(i)){
+ await require('./test-practical.cjs')(p,i,img,file)
+ console.log(slug);continue
+}
 if(i>=24){
 await p.evaluate(i=>{
 let set=(id,v)=>{document.getElementById(id).value=v}
-if(i>=34&&i<=49)set("txt",({42:'name@example.org',44:'{"a":2}',45:'name,qty\n"M,M",2',46:'[{"x":1}]',47:'<&',49:'abc'})[i]||'b\na\nb')
+if(i>=34&&i<=49)set("txt",({42:'name@example.org',44:'{"a":2}',45:'name,qty\n"M,M",2',46:'[{"x":1}]',49:'abc'})[i]||'b\na\nb')
 if(i==38){set('find','a');set('replace','X')}
 if(i==43)set('other','b')
 if(i>=54&&i<=55)set('pages','1')

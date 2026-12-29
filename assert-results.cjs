@@ -26,9 +26,9 @@ assert(text.endsWith(fmt(n)+' '+unit),text)}
 if(i===16)assert(text.endsWith((10).toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+' / 1'),text)
 if(i===17)assert(text.endsWith(' · 12'),text)
 if(i===8)assert(text.endsWith(' 1')&&text.includes(' 11 · ')&&text.includes(' 2 · '),text)
-const expected={36:'b\na\nb',37:'b-a-b',39:'b × 2\na × 1',41:'b\na\nb',43:'A − B\na\n\nB − A\n\n\nA ∩ B\nb',46:'"x"\n"1"',48:'b%0Aa%0Ab'}
+const expected={36:'b\na\nb',43:'A − B\na\n\nB − A\n\n\nA ∩ B\nb',46:'"x"\n"1"',48:'b%0Aa%0Ab'}
 if(expected[i])assert.equal(value,expected[i])
-if(i===40)assert.deepEqual(value.split('\n').sort(),['a','b','b'])
+
 if(i===44)assert.deepEqual(JSON.parse(value),{a:2})
 if(i===45)assert.deepEqual(JSON.parse(value),[{name:'M,M',qty:'2'}])
 if(i>=56){

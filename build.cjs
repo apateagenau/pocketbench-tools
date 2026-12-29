@@ -39,3 +39,10 @@ write('licenses.txt',read('node_modules/lucide-static/LICENSE')+'\nPDF-LIB\n'+re
 
 require('./vendor.cjs')
 
+
+// Bookmarks for retired utilities lead back to the same language's directory.
+const retired=['shuffle-lines','reverse-lines','url-slug','word-frequency','escape-html']
+write('_redirects',langs.flatMap(([l])=>{
+ const prefix=l==='en'?'':l+'-',home=l==='en'?'/':'/'+l+'-index'
+ return retired.flatMap(name=>['','.html'].map(ext=>'/'+prefix+name+ext+' '+home+' 301'))
+}).join('\n')+'\n')
